@@ -2,7 +2,7 @@ import moment from "moment";
 import styles from "../../../styles/ImageDetails.module.css";
 import Link from "next/link";
 import Image from "next/image";
-import { server } from "../../../config";
+import { getImageByDate } from "../../../lib/nasa";
 import Meta from "../../../components/Meta";
 
 const NasaImage = ({ image }) => {
@@ -10,7 +10,7 @@ const NasaImage = ({ image }) => {
     <div className={styles.container}>
       <Meta title={`NASA IOD - ${image.title} - ${image.date}`} />
       <div className={styles.back_button}>
-        <Link href="/" passHref>
+        <Link href="/">
           <button>Back to Home</button>
         </Link>
       </div>
@@ -21,13 +21,13 @@ const NasaImage = ({ image }) => {
       <div className={styles.desc}>{image.explanation}</div>
       <div className={styles.image_section}>
         <Image
-          src={image.hdurl}
+          src={image.hdurl || image.url}
           alt={image.title}
-          width="100%"
-          height="100%"
-          layout="responsive"
-          objectFit="contain"
-          priority={true}
+          width={1200}
+          height={800}
+          sizes="100vw"
+          style={{ width: "100%", height: "auto", objectFit: "contain" }}
+          priority
         />
         {image.copyright && (
           <sub className={styles.copyright}>&copy; {image.copyright}</sub>
@@ -40,26 +40,13 @@ const NasaImage = ({ image }) => {
 export default NasaImage;
 
 export const getServerSideProps = async (context) => {
-  const res = await fetch(`${server}/api/date/${context.params.date}`);
-  const data = await res.json();
-  console.log(data);
-  return {
-    props: {
-      image: data,
-    },
-  };
-};
+  const image = await getImageByDate(context.params.date);
 
-// export const getStaticPaths = async (context) => {
-//   const res = await fetch(
-//     "https://api.nasa.gov/planetary/apod?api_key=gBb0uI0npUjM5pE4eNAhNNzeqxSi8dCbzLLsgi5U&start_date=2021-08-01"
-//   );
-//   const data = await res.json();
-//   const paths = data.map((image) => {
-//     return { params: { date: image.date } };
-//   });
-//   return {
-//     paths,
-//     fallback: false,
-//   };
-// };
+  // No image (bad date, or NASA unavailable) — render the 404 rather than
+  // crashing on image.title downstream.
+  if (!image) {
+    return { notFound: true };
+  }
+
+  return { props: { image } };
+};

@@ -7,7 +7,7 @@ const Card = (props) => {
   const { data } = props;
   return (
     <div className={data.className}>
-      <Link href={"/image/" + data.date} passHref>
+      <Link href={"/image/" + data.date}>
         <div className={styles.card}>
           <div className={styles.dateSection}>
             <div className={styles.day}>{moment(data.date).format("DD")}</div>

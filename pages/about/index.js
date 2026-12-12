@@ -22,7 +22,7 @@ const About = () => {
           projects which give me knowledge and also sometimes for fun.
         </div>
         <div className={styles.button}>
-          <Link href="https://ballavamsi.com" target="_blank" passHref>
+          <Link href="https://ballavamsi.com" target="_blank" rel="noopener noreferrer">
             <button>Go to ballavamsi.com</button>
           </Link>
         </div>
