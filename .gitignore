@@ -35,3 +35,6 @@ yarn-error.log*
 
 # gource visualisation log
 gource.log
+
+# local env (contains secrets)
+.env
