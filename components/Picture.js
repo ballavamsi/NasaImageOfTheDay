@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const OPTIMIZED = /^https:\/\/(apod\.nasa\.gov|img\.youtube\.com)\//;
+const OPTIMIZED = /^https:\/\/assets\.science\.nasa\.gov\//;
 
 // APOD sometimes links other hosts, which next/image refuses unless unoptimized.
 export default function Picture({ src, alt, ...props }) {

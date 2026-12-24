@@ -16,9 +16,8 @@ module.exports = {
   },
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "apod.nasa.gov" },
+      { protocol: "https", hostname: "assets.science.nasa.gov" },
       { protocol: "https", hostname: "ballavamsi.com" },
-      { protocol: "https", hostname: "img.youtube.com" },
     ],
   },
 };
