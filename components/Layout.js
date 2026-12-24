@@ -1,19 +1,23 @@
-import { IBM_Plex_Mono, Newsreader } from "next/font/google";
-import Script from "next/script";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import Consent from "./Consent";
 import Nav from "./Nav";
 import Meta from "./Meta";
 import ProgressBar from "./ProgressBar";
 
-const display = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--display" });
-const body = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--body" });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--display" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--body" });
 
 const Layout = ({ children }) => (
   <div className={`${display.variable} ${body.variable} site`}>
+    <a href="#content" className="skip">Skip to content</a>
     <ProgressBar />
     <Meta />
-    <Script src="/js/clarity.js" strategy="afterInteractive" />
     <Nav />
-    <main>{children}</main>
+    <main id="content">{children}</main>
+    <footer className="footer">
+      Pictures and text from <a href="https://science.nasa.gov/astronomy-picture-of-the-day/">NASA&apos;s Astronomy Picture of the Day</a>. Each picture belongs to its credited author.
+    </footer>
+    <Consent />
   </div>
 );
 

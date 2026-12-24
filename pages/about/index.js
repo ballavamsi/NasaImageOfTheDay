@@ -4,10 +4,10 @@ import styles from "../../styles/About.module.css";
 
 const About = () => (
   <article className={styles.page}>
-    <Meta title="NASA IOD - About" />
+    <Meta title="About - NASA image of the day" path="/about" />
     <blockquote className={styles.quote}>“I code with passion.”</blockquote>
     <figure className={styles.photo}>
-      <Image src="https://ballavamsi.com/assets/mid-image-section.png" alt="Balla Vamsi Srinivas" width={320} height={240} />
+      <Image src="https://ballavamsi.com/assets/mid-image-section.png" alt="Balla Vamsi Srinivas" width={640} height={490} sizes="(min-width: 860px) 40vw, 100vw" />
     </figure>
     <div className={styles.text}>
       <h1>Balla Vamsi Srinivas</h1>

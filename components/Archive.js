@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
+import DatePicker from "./DatePicker";
 import Loading from "./Loading";
 import Picture from "./Picture";
-import { formatDay, shiftDay } from "../lib/date.mjs";
+import { FIRST_DAY, formatDay, shiftDay } from "../lib/date.mjs";
 import styles from "../styles/Home.module.css";
 
 const FILTERS = {
@@ -40,15 +41,22 @@ export default function Archive({ images }) {
   return (
     <>
       <section className={styles.hero}>
-        <Link href={`/image/${latest.date}`} className={styles.heroImage}>
-          <Picture src={latest.url} alt={latest.title} fill sizes="(min-width: 860px) 65vw, 100vw" priority />
+        <Link href={`/image/${latest.date}`} className={styles.heroImage} aria-hidden="true" tabIndex={-1}>
+          {latest.url && (
+            <span className={styles.backdrop}>
+              <Picture src={latest.url} alt="" fill sizes="20vw" />
+            </span>
+          )}
+          <Picture src={latest.url} alt="" fill sizes="100vw" priority />
         </Link>
         <div className={styles.heroText}>
-          <p>{formatDay(latest.date)}</p>
           <h1><Link href={`/image/${latest.date}`}>{latest.title}</Link></h1>
+          <p><time dateTime={latest.date}>{formatDay(latest.date, { day: "numeric", month: "long", year: "numeric" })}</time></p>
           <p className={styles.excerpt}>{latest.explanation}</p>
         </div>
       </section>
+
+      <DatePicker last={latest.date} />
 
       <div className={styles.filters} role="group" aria-label="Filter the archive">
         {Object.keys(FILTERS).map((name) => (
@@ -58,15 +66,15 @@ export default function Archive({ images }) {
         ))}
       </div>
 
-      <InfiniteScroll dataLength={items.length} next={loadOlder} hasMore={hasMore} loader={<Loading />}>
-        <ol className={styles.ledger}>
+      <InfiniteScroll dataLength={items.length} next={loadOlder} hasMore={hasMore} loader={<Loading />} style={{ overflow: "visible" }}>
+        <ol className={styles.sheet}>
           {rows.map((item) => (
             <li key={item.date}>
               <Link href={`/image/${item.date}`}>
-                <time dateTime={item.date}>{formatDay(item.date)}</time>
-                <span className={styles.rowTitle}>{item.title}</span>
-                <span className={styles.thumb}>
-                  <Picture src={item.url} alt="" fill sizes="160px" />
+                <Picture src={item.url} alt="" fill sizes="(min-width: 860px) 50vw, 100vw" />
+                <span className={styles.caption}>
+                  <span className={styles.title}>{item.title}</span>
+                  <time dateTime={item.date}>{formatDay(item.date)}</time>
                 </span>
               </Link>
             </li>
@@ -79,7 +87,15 @@ export default function Archive({ images }) {
       {filter !== "All" && hasMore && (
         <p className="status"><button type="button" className="button" onClick={loadOlder}>Load older days</button></p>
       )}
-      {!hasMore && <p className="status">No older days to show.</p>}
+      {!hasMore &&
+        (items[items.length - 1].date === FIRST_DAY ? (
+          <p className="status">That is the whole archive.</p>
+        ) : (
+          <p className="status">
+            Older days could not be loaded.{" "}
+            <button type="button" className="button" onClick={() => { setHasMore(true); loadOlder(); }}>Try again</button>
+          </p>
+        ))}
     </>
   );
 }

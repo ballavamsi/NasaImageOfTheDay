@@ -1,5 +1,4 @@
-const dev = process.env.NODE_ENV !== "production";
+export const SITE = "https://nasa-iod.netlify.app";
 
-export const server = dev
-  ? "http://localhost:3000"
-  : "https://nasa-iod.netlify.app";
+// Fresh for an hour, then served stale while it refreshes, so visits don't each wait on NASA.
+export const PAGE_CACHE = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
