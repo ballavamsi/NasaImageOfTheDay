@@ -2,7 +2,7 @@ import { FIRST_DAY, shiftDay, today } from "../lib/date.mjs";
 import { PAGE_CACHE, SITE } from "../config";
 
 export const getServerSideProps = async ({ res }) => {
-  const paths = ["/", "/about"];
+  const paths = ["/", "/calendar", "/about"];
   for (let day = today(); day >= FIRST_DAY; day = shiftDay(day, -1)) paths.push(`/image/${day}`);
   res.setHeader("Content-Type", "application/xml");
   res.setHeader("Cache-Control", PAGE_CACHE);

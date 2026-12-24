@@ -16,7 +16,7 @@
     "next": "^16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-infinite-scroll-component": "^7.2.1"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "eslint": "^9.39.5",

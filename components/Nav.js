@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 
-const LINKS = [["/", "Archive"], ["/about", "About"]];
+const LINKS = [["/calendar", "Calendar"], ["/about", "About"]];
 
 export default function Nav() {
   const { pathname } = useRouter();
