@@ -1,27 +1,14 @@
-import moment from "moment";
-import { useState } from "react";
-import CardsGrid from "../components/CardsGrid";
-import { server } from "../config";
+import Archive from "../components/Archive";
+import { getImageRange } from "../lib/nasa";
+import { today } from "../lib/date.mjs";
 
 export default function Home({ nasaData }) {
-  const [data, setData] = useState(nasaData);
-  return (
-    <>
-      <CardsGrid images={data}></CardsGrid>
-    </>
-  );
+  if (!nasaData.length) {
+    return <p className="status">NASA&apos;s image service is unavailable right now. Please try again shortly.</p>;
+  }
+  return <Archive images={nasaData} />;
 }
 
-export const getServerSideProps = async () => {
-  var currentImageDate = moment().format("YYYY-MM-DD");
-  const res = await fetch(`${server}/api/range/${currentImageDate}`);
-  const data = await res.json();
-  data.sort((a, b) => {
-    return moment(b.date).diff(moment(a.date));
-  });
-  return {
-    props: {
-      nasaData: data,
-    },
-  };
-};
+export const getServerSideProps = async () => ({
+  props: { nasaData: await getImageRange(today()) },
+});

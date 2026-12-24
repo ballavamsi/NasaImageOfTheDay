@@ -1,14 +1,11 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
-import moment from "moment";
+import { getImageByDate } from "../../../lib/nasa";
 
 export default async function handler({ query: { date } }, res) {
-  let startDate = moment(date).format("YYYY-MM-DD");
-  const apires = await fetch(
-    `https://api.nasa.gov/planetary/apod?api_key=${process.env.REACT_APP_NASATOKEN}&date=${startDate}&thumbs=true`
-  );
-  let data = await apires.json();
-  if (data.thumbnail_url) {
-    data.url = data.thumbnail_url;
+  const image = await getImageByDate(date);
+  if (!image) {
+    return res.status(404).json({ message: "No image for that date." });
   }
-  return res.status(200).json(data);
+  // Cached so repeat hits don't burn the NASA key's quota.
+  res.setHeader("Cache-Control", "public, s-maxage=3600");
+  return res.status(200).json(image);
 }
