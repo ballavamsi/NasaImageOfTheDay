@@ -1,10 +1,10 @@
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Instrument_Sans, Syne } from "next/font/google";
 import Consent from "./Consent";
 import Nav from "./Nav";
 import Meta from "./Meta";
 import ProgressBar from "./ProgressBar";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--display" });
+const display = Syne({ subsets: ["latin"], variable: "--display" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--body" });
 
 const Layout = ({ children }) => (

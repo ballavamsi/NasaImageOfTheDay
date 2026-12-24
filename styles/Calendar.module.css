@@ -1,0 +1,13 @@
+.calendar { max-width: 70rem; margin: 0 auto; padding: 1rem var(--gutter) 4rem; }
+.calendar > form { justify-content: flex-start; padding: 0 0 1.25rem; margin-bottom: 2rem; border-top: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.controls select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); padding: 0.55rem 0.75rem; }
+.controls button:disabled { opacity: 0.3; cursor: default; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0 0 2rem; padding: 0; list-style: none; }
+.grid li:not(.weekday) { position: relative; aspect-ratio: 1; }
+.weekday { font-size: 0.8rem; opacity: 0.6; }
+.grid li > span { display: block; padding: 0.25rem 0.4rem; opacity: 0.4; border-top: 1px solid var(--line); }
+.grid a { position: absolute; inset: 0; }
+.grid img { object-fit: cover; }
+.grid a span:last-child { position: absolute; top: 0; left: 0; padding: 0 0.35rem; background: var(--bg); font-size: 0.8rem; }
+.grid a:hover img, .grid a:focus-visible img { opacity: 0.7; }
