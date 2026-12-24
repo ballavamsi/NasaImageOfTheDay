@@ -12,12 +12,12 @@ const Layout = ({ children }) => (
     <a href="#content" className="skip">Skip to content</a>
     <ProgressBar />
     <Meta />
+    <Consent />
     <Nav />
     <main id="content">{children}</main>
     <footer className="footer">
       Pictures and text from <a href="https://science.nasa.gov/astronomy-picture-of-the-day/">NASA&apos;s Astronomy Picture of the Day</a>. Each picture belongs to its credited author.
     </footer>
-    <Consent />
   </div>
 );
 
