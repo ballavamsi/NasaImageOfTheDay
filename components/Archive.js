@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import DatePicker from "./DatePicker";
 import Loading from "./Loading";
+import Orbit from "./Orbit";
 import Picture from "./Picture";
 import { FIRST_DAY, formatDay, shiftDay } from "../lib/date.mjs";
 import styles from "../styles/Home.module.css";
@@ -40,21 +41,7 @@ export default function Archive({ images }) {
 
   return (
     <>
-      <section className={styles.hero}>
-        <Link href={`/image/${latest.date}`} className={styles.heroImage} aria-hidden="true" tabIndex={-1}>
-          {latest.url && (
-            <span className={styles.backdrop}>
-              <Picture src={latest.url} alt="" fill sizes="20vw" />
-            </span>
-          )}
-          <Picture src={latest.url} alt="" fill sizes="100vw" priority />
-        </Link>
-        <div className={styles.heroText}>
-          <h1><Link href={`/image/${latest.date}`}>{latest.title}</Link></h1>
-          <p><time dateTime={latest.date}>{formatDay(latest.date, { day: "numeric", month: "long", year: "numeric" })}</time></p>
-          <p className={styles.excerpt}>{latest.explanation}</p>
-        </div>
-      </section>
+      <Orbit latest={latest} />
 
       <DatePicker last={latest.date} />
 
@@ -71,7 +58,9 @@ export default function Archive({ images }) {
           {rows.map((item) => (
             <li key={item.date}>
               <Link href={`/image/${item.date}`}>
-                <Picture src={item.url} alt="" fill sizes="(min-width: 860px) 50vw, 100vw" />
+                <span className={styles.plate}>
+                  <Picture src={item.url} alt="" fill sizes="(min-width: 860px) 50vw, 100vw" />
+                </span>
                 <span className={styles.caption}>
                   <span className={styles.title}>{item.title}</span>
                   <time dateTime={item.date}>{formatDay(item.date)}</time>

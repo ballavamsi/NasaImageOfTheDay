@@ -5,6 +5,7 @@ import { feedDay, normalize, plainText, stillImage, videoEmbed } from "../lib/ap
 test("strips markup and decodes entities", () => {
   assert.equal(plainText('<a href="x">ESA&#8217;s</a>&nbsp;Gaia &amp; &#x41;  &bogus;'), "ESA’s Gaia & A &bogus;");
   assert.equal(plainText(undefined), "");
+  assert.equal(plainText("<a>Center</a> . Then ,  .NET"), "Center. Then, .NET");
 });
 
 test("normalizes a feed item", () => {

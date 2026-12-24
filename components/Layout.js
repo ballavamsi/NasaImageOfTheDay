@@ -1,11 +1,11 @@
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Martian_Mono, Syne } from "next/font/google";
 import Consent from "./Consent";
 import Nav from "./Nav";
 import Meta from "./Meta";
 import ProgressBar from "./ProgressBar";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--display" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--body" });
+const display = Syne({ subsets: ["latin"], variable: "--display" });
+const body = Martian_Mono({ subsets: ["latin"], variable: "--body" });
 
 const Layout = ({ children }) => (
   <div className={`${display.variable} ${body.variable} site`}>

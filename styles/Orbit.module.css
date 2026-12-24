@@ -1,0 +1,43 @@
+.orbit { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 2rem; align-items: center; padding: 1rem var(--gutter) 3rem; }
+.entry { position: relative; }
+.dial { position: relative; width: min(100%, 88svh); aspect-ratio: 1; margin: 0 auto; }
+.dial svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: grab; touch-action: pan-y; }
+.dial svg:active { cursor: grabbing; }
+.track { fill: none; stroke: var(--line); }
+/* Star-chart lines radiating from the dial. */
+.chart { fill: none; stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1; pointer-events: none; }
+.dial svg:focus-visible { outline: none; }
+.dial svg:focus-visible .track { stroke: var(--accent); stroke-width: 5; }
+.tick { stroke: var(--ink); stroke-width: 1.6; }
+.empty { stroke: var(--line); stroke-width: 1; }
+.month { font: 20px var(--body), monospace; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.hand { stroke: var(--accent); stroke-width: 4; }
+.earth { fill: var(--accent); stroke: var(--bg); stroke-width: 5; }
+.lens { position: absolute; inset: 12.5%; border-radius: 50%; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 1px var(--line); transition: opacity 0.3s; }
+.lens a { position: absolute; inset: 0; }
+.lens a:focus-visible { outline-offset: -6px; border-radius: 50%; }
+.lens img { object-fit: cover; }
+.lens p { display: grid; place-items: center; height: 100%; margin: 0; padding: 2rem; text-align: center; }
+.lens[data-loading] { opacity: 0.45; }
+.entry { align-self: start; padding-top: 1rem; }
+.entry h1 { font-size: clamp(1.75rem, 3.2vw, 3.5rem); overflow-wrap: anywhere; }
+.years { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; font: 700 1.75rem var(--display), sans-serif; }
+.years button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 1; cursor: pointer; }
+.years button:disabled { opacity: 0.3; cursor: default; }
+.date { margin: 0; color: var(--accent); }
+.excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; max-width: 60ch; }
+.hint { font-size: 0.75rem; opacity: 0.7; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+.readout div { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.readout dt { font-size: 0.75rem; opacity: 0.7; }
+.readout dd { margin: 0; font: 700 1.75rem var(--display), sans-serif; }
+/* The one entrance: the ring spins into place like an instrument homing. */
+.scale { animation: home 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes home { from { opacity: 0; transform: rotate(-140deg); } }
+@media (min-width: 960px) {
+  .orbit { grid-template-columns: 7fr 5fr; gap: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens { transition: none; }
+  .scale { animation: none; }
+}

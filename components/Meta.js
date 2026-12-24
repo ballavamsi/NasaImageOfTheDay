@@ -16,7 +16,7 @@ const Meta = ({
     <meta charSet="utf-8" />
     <meta name="description" content={description} key="description" />
     <meta name="author" content="Balla Vamsi Srinivas" />
-    <meta name="theme-color" content="#0b1026" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" key="og:type" />
     <meta property="og:title" content={title} key="og:title" />
     <meta property="og:description" content={description} key="og:description" />
