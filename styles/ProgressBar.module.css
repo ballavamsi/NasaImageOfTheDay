@@ -4,8 +4,7 @@
   left: 0;
   z-index: 9999;
   height: 3px;
-  background: #29d;
-  box-shadow: 0 0 10px #29d, 0 0 5px #29d;
+  background: var(--accent);
   transition: width 200ms ease-out, opacity 300ms ease-in;
   pointer-events: none;
 }

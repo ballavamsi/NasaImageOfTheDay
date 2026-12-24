@@ -1,0 +1,9 @@
+.page { display: grid; gap: 2rem; padding-top: 2rem; }
+.figure { margin: 0; }
+.figure img { display: block; }
+.credit { font-size: 0.8rem; }
+.pager { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (min-width: 860px) {
+  .page { grid-template-columns: 2fr 1fr; align-items: start; }
+  .side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; scrollbar-width: thin; padding-left: 2rem; border-left: 1px solid var(--line); }
+}

@@ -1,10 +1,11 @@
 import "../styles/globals.css";
 import Layout from "../components/Layout";
-import Loading from "../components/Loading";
-function MyApp({ Component, pageProps }) {
+
+function MyApp({ Component, pageProps, router }) {
   return (
     <Layout>
-      <Component {...pageProps} />
+      {/* Keyed so previous/next day starts from fresh state. */}
+      <Component key={router.asPath} {...pageProps} />
     </Layout>
   );
 }

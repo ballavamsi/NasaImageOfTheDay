@@ -1,34 +1,25 @@
-import Head from "next/head";
-import styles from "../../styles/about.module.css";
 import Image from "next/image";
-import Link from "next/link";
-const About = () => {
-  return (
-    <div className={styles.card}>
-      <h1 className={styles.center}>About Me</h1>
-      <div className={styles.about_us_card}>
-        <div className={styles.pic}>
-          <Image
-            src={"https://ballavamsi.com/assets/mid-image-section.png"}
-            alt=""
-            width={320}
-            height={240}
-          ></Image>
-        </div>
-        <div className={styles.title}>Balla Vamsi Srinivas</div>
-        <div className={`${styles.description} font-pt-serif`}>
-          An Architect and Lead with 10 years of experience in Microsoft
-          technologies and frontend. I code with passion, love to explore and do
-          projects which give me knowledge and also sometimes for fun.
-        </div>
-        <div className={styles.button}>
-          <Link href="https://ballavamsi.com" target="_blank" rel="noopener noreferrer">
-            <button>Go to ballavamsi.com</button>
-          </Link>
-        </div>
-      </div>
+import Meta from "../../components/Meta";
+import styles from "../../styles/About.module.css";
+
+const About = () => (
+  <article className={styles.page}>
+    <Meta title="NASA IOD - About" />
+    <blockquote className={styles.quote}>“I code with passion.”</blockquote>
+    <figure className={styles.photo}>
+      <Image src="https://ballavamsi.com/assets/mid-image-section.png" alt="Balla Vamsi Srinivas" width={320} height={240} />
+    </figure>
+    <div className={styles.text}>
+      <h1>Balla Vamsi Srinivas</h1>
+      <p>
+        An Architect and Lead with 10 years of experience in Microsoft technologies and frontend. I love to
+        explore and do projects which give me knowledge and also sometimes for fun.
+      </p>
+      <a className="button" href="https://ballavamsi.com" target="_blank" rel="noopener noreferrer">
+        ballavamsi.com ↗
+      </a>
     </div>
-  );
-};
+  </article>
+);
 
 export default About;

@@ -1,23 +1,18 @@
-import navStyles from "../styles/Nav.module.css";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
-const Nav = () => {
+const LINKS = [["/", "Archive"], ["/about", "About"]];
+
+export default function Nav() {
+  const { pathname } = useRouter();
   return (
-    <div className={navStyles.nav}>
-      <div className={navStyles.logo}>
-        <h1>NASA IOD</h1>
-        <sub>NASA IMAGE OF THE DAY</sub>
-      </div>
-      <div className={navStyles.links}>
-        <Link href="/">
-          <a>Home</a>
-        </Link>
-        <Link href="/about">
-          <a>About</a>
-        </Link>
-      </div>
-    </div>
+    <header className="nav">
+      <Link href="/" className="logo">NASA <em>image of the day</em></Link>
+      <nav>
+        {LINKS.map(([href, label]) => (
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+        ))}
+      </nav>
+    </header>
   );
-};
-
-export default Nav;
+}
